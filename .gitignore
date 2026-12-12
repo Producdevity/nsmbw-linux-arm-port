@@ -1,0 +1,20 @@
+build/
+dist/
+# Game data, saves, translation caches and run outputs never belong in the repository.
+*.iso
+*.rvz
+*.wia
+*.wbfs
+*.ciso
+*.dol
+*.rel
+*.gcbe
+*.raw
+*.ppm
+*.wav
+gamefiles/
+saves/
+cache/
+# Catalogue images are captures of the game; the packager adds them when present.
+packaging/ports/*/screenshot.jpg
+packaging/ports/*/cover.jpg

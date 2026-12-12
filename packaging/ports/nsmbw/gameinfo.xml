@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./New Super Mario Bros Wii.sh</path>
+    <name>New Super Mario Bros. Wii</name>
+    <image>./nsmbw/cover.jpg</image>
+    <desc>Bowser Jr. and the Koopalings carry Princess Peach off from her own birthday party, and Mario runs and jumps across eight worlds to bring her back. A native port that needs your own copy of the game.</desc>
+    <releasedate>20091115T000000</releasedate>
+    <developer>Nintendo EAD</developer>
+    <publisher>Nintendo</publisher>
+    <genre>Platform</genre>
+  </game>
+</gameList>

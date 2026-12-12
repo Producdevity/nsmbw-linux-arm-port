@@ -1,0 +1,33 @@
+{
+  "version": 4,
+  "name": "nsmbw.zip",
+  "items": [
+    "New Super Mario Bros Wii.sh",
+    "nsmbw"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "New Super Mario Bros. Wii",
+    "porter": [
+      "Producdevity"
+    ],
+    "desc": "A native port of New Super Mario Bros. Wii: the game's code is translated from your own disc on the device and runs on gc-recomp and Starlet.",
+    "desc_md": null,
+    "inst": "Copy your own disc image of New Super Mario Bros. Wii (USA, SMNE01) as .rvz or .wia to the nsmbw/gamefiles folder, next to the New Super Mario Bros Wii launcher in your ports folder. The first launch translates the game's code from the disc, which takes a few seconds.",
+    "inst_md": null,
+    "genres": [
+      "platformer"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": true,
+    "runtime": [],
+    "store": [],
+    "availability": "paid",
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": "2.27"
+  }
+}
