@@ -16,8 +16,14 @@ This is an unofficial fan project, not affiliated with Nintendo.
 ## Status
 
 Early. On a desktop Linux build the game boots to the title screen, goes
-through player select and the world map, and plays World 1-1. There is no
-sound yet. It has not been run on a handheld.
+through player select and the world map, and plays World 1-1, with sound.
+
+On a muOS handheld with an H700 (Mali-G31) it reaches the title screen and
+the opening cutscene. Menus run at full speed; the cutscene runs at 10-15 fps.
+The first launch translates the game's code in about 16 seconds. The first
+time a module loads (the world map, then the levels), the game pauses for up
+to 8 seconds while that module's code is translated. Levels have not been
+measured on a handheld yet.
 
 ## Layout
 
