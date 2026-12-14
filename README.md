@@ -58,6 +58,11 @@ tools/package-portmaster.sh build dist
 
 `dist/nsmbw.zip` installs like any PortMaster port.
 
+Release packages also pass `-DGC_PROFILE_USE=<file>.profdata`: a profile merged from
+an instrumented build (`-DGC_PROFILE_GENERATE=ON`, see gc-recomp's README) played
+from the title through the World 1 map and World 1-1. On an H700 it saves 2-9% of
+CPU per frame; the game runs the same without it.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
