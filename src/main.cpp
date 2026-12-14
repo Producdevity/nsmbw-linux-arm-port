@@ -7,7 +7,7 @@
 int main(int argc, char** argv) {
     // The game is played with the Wii Remote held sideways; GCRT_REMOTE=upright overrides it.
     setenv("GCRT_REMOTE", "sideways", 0);
-    gcrt::GameInfo game{"New Super Mario Bros. Wii", 480, {}};
+    gcrt::GameInfo game{"New Super Mario Bros. Wii", 456, {}};
     // Levels tick at 60 Hz but draw at about 30 on handhelds; a steady 30 beats an uneven 40-60.
     game.draw_rate = 30;
     return gcrt::run_frontend(game, argc, argv);
