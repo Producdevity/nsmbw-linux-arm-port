@@ -10,5 +10,8 @@ int main(int argc, char** argv) {
     gcrt::GameInfo game{"New Super Mario Bros. Wii", 456, {}};
     // Levels tick at 60 Hz but draw at about 30 on handhelds; a steady 30 beats an uneven 40-60.
     game.draw_rate = 30;
+    // EGG's frame loop sleeps for the retrace on its own queue (bl 0x801b5c90 at 0x802bb6a0); a late
+    // frame then costs its overrun, not a whole field. GCRT_VI=lock turns it off.
+    game.retrace_wait = 0x802bb6a4;
     return gcrt::run_frontend(game, argc, argv);
 }
