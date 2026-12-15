@@ -2,7 +2,7 @@
 
 New Super Mario Bros. Wii running natively on Linux ARM handhelds through
 [PortMaster](https://portmaster.games). No emulator: on first launch
-[gc-recomp](https://github.com/Producdevity/gc-recomp) translates the game's
+[gekko-recomp](https://github.com/Producdevity/gekko-recomp) translates the game's
 PowerPC code from your own disc into native AArch64 code and keeps it on the
 device. [Starlet](https://github.com/Producdevity/starlet) draws the game, reads
 the disc and stands in for the console's services.
@@ -59,7 +59,7 @@ tools/package-portmaster.sh build dist
 `dist/nsmbw.zip` installs like any PortMaster port.
 
 Release packages also pass `-DGC_PROFILE_USE=<file>.profdata`: a profile merged from
-an instrumented build (`-DGC_PROFILE_GENERATE=ON`, see gc-recomp's README) played
+an instrumented build (`-DGC_PROFILE_GENERATE=ON`, see gekko-recomp's README) played
 from the title through the World 1 map and World 1-1. On an H700 it saves 2-9% of
 CPU per frame; the game runs the same without it.
 
@@ -69,6 +69,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-GPL-3.0, see [LICENSE](LICENSE). gc-recomp and Starlet are GPL-3.0 too, and the
+GPL-3.0, see [LICENSE](LICENSE). gekko-recomp and Starlet are GPL-3.0 too, and the
 Zstandard decoder is BSD. Details are in [THIRD_PARTY.md](THIRD_PARTY.md). Code
 translated from your disc stays the game's and isn't covered by this license.

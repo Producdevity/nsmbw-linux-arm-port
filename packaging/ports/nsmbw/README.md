@@ -1,7 +1,7 @@
 # New Super Mario Bros. Wii
 
 A native port of New Super Mario Bros. Wii for Linux AArch64 handhelds. The package holds no
-game code: the first launch translates the game's code from your own disc with gc-recomp and
+game code: the first launch translates the game's code from your own disc with gekko-recomp and
 keeps the result in `nsmbw/cache`.
 
 ## Installation
@@ -38,7 +38,7 @@ PortMaster's exit chord (usually Select + Start) quits.
 
 ## Thanks
 
-- Translation: [gc-recomp](https://github.com/Producdevity/gc-recomp) (GPL-3.0). Rendering and
+- Translation: [gekko-recomp](https://github.com/Producdevity/gekko-recomp) (GPL-3.0). Rendering and
   console services: [Starlet](https://github.com/Producdevity/starlet) (GPL-3.0). RVZ
   decompression: zstd (BSD).
 
