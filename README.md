@@ -17,7 +17,7 @@ This is an unofficial fan project, not affiliated with Nintendo.
 
 Early. The world map and World 1-1 run at full speed on an H700 handheld
 (Mali-G31), drawing 30 frames per second. The slowest levels measured so far,
-2-4 and 5-4, run at about 80% of full speed. On an RK3326 (R36S) those two run
+2-4 and 5-4, run at about 90% of full speed. On an RK3326 (R36S) those two run
 at a little over half speed. Most other levels have not been measured yet.
 
 The first launch translates the game's code in about 16 seconds. The first
