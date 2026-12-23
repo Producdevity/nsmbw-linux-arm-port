@@ -12,6 +12,8 @@ int main(int argc, char** argv) {
     game.draw_rate = 30;
     // World 1-1 runs at 38.6 ticks/s with 32 on an H700, 46.9 with 64.
     game.queued_tasks = 64;
+    // World 2-4 on an RK3326: 39.9 ticks/s with the swap on the GL thread, 44.9 with its own.
+    game.present_thread = true;
     // EGG's frame loop sleeps for the retrace on its own queue (bl 0x801b5c90 at 0x802bb6a0); a late
     // frame then costs its overrun, not a whole field. GCRT_VI=lock turns it off.
     game.retrace_wait = 0x802bb6a4;
