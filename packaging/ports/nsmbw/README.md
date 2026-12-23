@@ -32,8 +32,9 @@ PortMaster's exit chord (usually Select + Start) quits.
 ## Notes
 
 - Requires OpenGL ES 3.1 and glibc 2.27 or newer.
-- The first launch translates the game's code (about 16 seconds on an H700). Loading the world
-  map and the levels pauses the game the first time while their code is translated.
+- The first launch translates the game's code and prepares its shaders (about 40 seconds on an
+  H700). Loading the world map and the levels pauses the game for up to 3 seconds the first time
+  while their code is translated.
 - `nsmbw/log.txt` holds the log of the last run.
 
 ## Thanks

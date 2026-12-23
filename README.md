@@ -15,14 +15,18 @@ This is an unofficial fan project, not affiliated with Nintendo.
 
 ## Status
 
-Early. The world map and World 1-1 run at full speed on an H700 handheld
-(Mali-G31), drawing 30 frames per second. The slowest levels measured so far,
-2-4 and 5-4, run at about 90% of full speed. On an RK3326 (R36S) those two run
-at a little over half speed. Most other levels have not been measured yet.
+The game runs at full speed on an H700 handheld (Mali-G31), drawing 30 frames
+per second. The slowest levels measured (1-4, 2-4, 4-1 and 8-7) average 98-99%
+of full speed, and their busiest seconds drop to 92-98%. On an RK3326 (R36S),
+2-4 and 5-4 ran at a little over half speed with an earlier version.
 
-The first launch translates the game's code in about 16 seconds. The first
-time a module loads (the world map, then the levels), the game pauses for up
-to 8 seconds while that module's code is translated.
+All levels with a hint movie, the world maps, the menus, saving and the credits
+have been run. The multiplayer modes have not been tested.
+
+The first launch takes about 40 seconds on an H700: 7 seconds to translate the
+game's code, the rest to prepare its shaders. The first time a module loads (the
+world map, then the levels), the game pauses for up to 3 seconds while that
+module's code is translated.
 
 ## Layout
 
@@ -58,9 +62,9 @@ tools/package-portmaster.sh build dist
 `dist/nsmbw.zip` installs like any PortMaster port.
 
 Release packages also pass `-DGC_PROFILE_USE=<file>.profdata`: a profile merged from
-an instrumented build (`-DGC_PROFILE_GENERATE=ON`, see gekko-recomp's README) played
-from the title through the World 1 map and World 1-1. On an H700 it saves 2-9% of
-CPU per frame; the game runs the same without it.
+an instrumented build (`-DGC_PROFILE_GENERATE=ON`, see gekko-recomp's README) that
+played six levels from different worlds. It saves 2-9% of CPU per frame on an H700;
+the game runs the same without it.
 
 ## Contributing
 
