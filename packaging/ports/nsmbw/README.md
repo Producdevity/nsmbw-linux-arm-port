@@ -1,23 +1,34 @@
-# New Super Mario Bros. Wii
+## Notes
 
-A native port of New Super Mario Bros. Wii for Linux AArch64 handhelds. The package holds no
-game code: the first launch translates the game's code from your own disc with gekko-recomp and
-keeps the result in `nsmbw/cache`.
+The game's code is translated by [gekko-recomp](https://github.com/Producdevity/gekko-recomp)
+(GPL-3.0). [Starlet](https://github.com/Producdevity/starlet) (GPL-3.0) draws the game and stands in
+for the console's services, and RVZ images are read with zstd (BSD).
+
+This is an unofficial fan project, not affiliated with Nintendo. `nsmbw/log.txt` has the log of the
+last run; include it when you report a problem.
+
+The port needs OpenGL ES 3.1 and glibc 2.27 or newer.
 
 ## Installation
 
-Copy your disc image of New Super Mario Bros. Wii (USA, SMNE01) into `nsmbw/gamefiles`.
-Accepted: `.rvz` as Dolphin saves it by default (Zstandard) or uncompressed, and `.wia`.
-Convert an ISO or WBFS image to RVZ with Dolphin first.
+1. Get a disc image of your own copy of New Super Mario Bros. Wii (USA, `SMNE01`) as `.rvz` or `.wia`.
+   An RVZ has to use Dolphin's default compression (Zstandard) or none. Convert ISO and WBFS images to
+   RVZ with Dolphin.
+2. Copy it into `nsmbw/gamefiles`.
+3. Launch New Super Mario Bros. Wii. The first launch translates the game's code, keeps the result in
+   `nsmbw/cache` and prepares the shaders, which takes about 40 seconds on an H700. The world map and
+   the levels pause the game for up to 3 seconds the first time they load.
 
-Saves are kept in `nsmbw/saves` in the layout of the console's internal memory.
+## Saves
+
+Saves are in `nsmbw/saves`, in the layout of the console's internal memory.
 
 ## Controls
 
-The handheld stands in for a Wii Remote held sideways. Buttons are named by position, since
-handhelds print different labels on them.
+The handheld stands in for a Wii Remote held sideways. Buttons are named by position, because handhelds
+print different labels on them.
 
-| Handheld | Wii Remote (sideways) |
+| Button | Wii Remote (sideways) |
 |--|--|
 | D-Pad, left stick | D-Pad |
 | Bottom face button | 2 (jump) |
@@ -26,21 +37,10 @@ handhelds print different labels on them.
 | L1, L2 | A |
 | R1 | - |
 | Start | + (pause) |
+| Menu (Guide) | Settings menu and performance overlay |
+| Start + Select | Quit |
 
-PortMaster's exit chord (usually Select + Start) quits.
+## Compile
 
-## Notes
-
-- Requires OpenGL ES 3.1 and glibc 2.27 or newer.
-- The first launch translates the game's code and prepares its shaders (about 40 seconds on an
-  H700). Loading the world map and the levels pauses the game for up to 3 seconds the first time
-  while their code is translated.
-- `nsmbw/log.txt` holds the log of the last run.
-
-## Thanks
-
-- Translation: [gekko-recomp](https://github.com/Producdevity/gekko-recomp) (GPL-3.0). Rendering and
-  console services: [Starlet](https://github.com/Producdevity/starlet) (GPL-3.0). RVZ
-  decompression: zstd (BSD).
-
-This is an unofficial fan project, not affiliated with Nintendo.
+Source and build instructions:
+[nsmbw-linux-arm-port](https://github.com/Producdevity/nsmbw-linux-arm-port) (GPL-3.0).

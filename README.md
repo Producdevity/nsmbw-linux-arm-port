@@ -1,11 +1,11 @@
 # New Super Mario Bros. Wii Linux ARM
 
 New Super Mario Bros. Wii running natively on Linux ARM handhelds through
-[PortMaster](https://portmaster.games). No emulator: on first launch
+[PortMaster](https://portmaster.games). On the first launch
 [gekko-recomp](https://github.com/Producdevity/gekko-recomp) translates the game's
-PowerPC code from your own disc into native AArch64 code and keeps it on the
-device. [Starlet](https://github.com/Producdevity/starlet) draws the game, reads
-the disc and stands in for the console's services.
+code from your own disc into ARM code and saves it on the device.
+[Starlet](https://github.com/Producdevity/starlet) draws the game, reads the
+disc and stands in for the console's services.
 
 You need your own copy of the game: USA (`SMNE01`) as an RVZ or WIA image.
 Install steps and controls are in the
@@ -15,7 +15,7 @@ This is an unofficial fan project, not affiliated with Nintendo.
 
 ## Status
 
-The game runs at full speed on an H700 handheld (Mali-G31), drawing 30 frames
+The game runs at full speed on an H700 handheld (Mali-G31) and draws 30 frames
 per second. The slowest levels measured (1-4, 2-4, 4-1 and 8-7) average 98-99%
 of full speed, and their busiest seconds drop to 92-98%. On an RK3326 (R36S),
 2-4 and 5-4 ran at a little over half speed with an earlier version.
@@ -24,21 +24,20 @@ All levels with a hint movie, the world maps, the menus, saving and the credits
 have been run. The multiplayer modes have not been tested.
 
 The first launch takes about 40 seconds on an H700: 7 seconds to translate the
-game's code, the rest to prepare its shaders. The first time a module loads (the
-world map, then the levels), the game pauses for up to 3 seconds while that
-module's code is translated.
+game's code, the rest to prepare its shaders. The world map and the levels are
+separate modules. The first time one loads, the game pauses for up to 3 seconds
+to translate it.
 
 ## Layout
 
 - `src`: the port's entry point.
 - `third_party/gc-recomp`: the pinned recompiler and runtime, with Starlet and
-  the [in-game menu and performance overlay](https://github.com/Producdevity/sbc-port-overlay)
-  inside it. Use `-DGC_RECOMP_DIR=/path` to build against another checkout.
+  the [settings menu and performance overlay](https://github.com/Producdevity/sbc-port-overlay)
+  inside it. `-DGC_RECOMP_DIR=/path` builds against another checkout.
 - `packaging/ports/nsmbw`: the PortMaster launcher and package files.
-- `tools/package-portmaster.sh`: builds the PortMaster zip from a build
-  directory.
+- `tools/package-portmaster.sh`: builds the PortMaster zip.
 
-## Build for a handheld
+## Build
 
 Clone with the submodules:
 
@@ -46,8 +45,8 @@ Clone with the submodules:
 git clone --recurse-submodules https://github.com/Producdevity/nsmbw-linux-arm-port.git
 ```
 
-Cross-compile with clang and a Debian bullseye arm64 sysroot that has SDL2 and
-GLES 3 development files:
+Cross-compile with clang and a Debian bullseye arm64 sysroot that has the SDL2
+and GLES 3 development files:
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
@@ -56,15 +55,23 @@ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
   -DSTARLET_GLES_INCLUDE_DIR=<sysroot>/usr/include \
   -DSTARLET_GLES_LIBRARY=<sysroot>/usr/lib/aarch64-linux-gnu/libGLESv2.so
 cmake --build build --target nsmbw
+```
+
+### Profile-guided optimization
+
+Release builds also pass `-DGC_PROFILE_USE=<file>.profdata`, a profile from an
+instrumented build (`-DGC_PROFILE_GENERATE=ON`, see
+[gekko-recomp's README](https://github.com/Producdevity/gekko-recomp#profile-guided-optimization))
+that played six levels from different worlds. It saves 2-9% of CPU time per
+frame on an H700.
+
+## Package
+
+```sh
 tools/package-portmaster.sh build dist
 ```
 
 `dist/nsmbw.zip` installs like any PortMaster port.
-
-Release packages also pass `-DGC_PROFILE_USE=<file>.profdata`: a profile merged from
-an instrumented build (`-DGC_PROFILE_GENERATE=ON`, see gekko-recomp's README) that
-played six levels from different worlds. It saves 2-9% of CPU per frame on an H700;
-the game runs the same without it.
 
 ## Contributing
 
@@ -72,6 +79,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-GPL-3.0, see [LICENSE](LICENSE). gekko-recomp and Starlet are GPL-3.0 too, and the
+GPL-3.0, see [LICENSE](LICENSE). gekko-recomp and Starlet are GPL-3.0 and the
 Zstandard decoder is BSD. Details are in [THIRD_PARTY.md](THIRD_PARTY.md). Code
 translated from your disc stays the game's and isn't covered by this license.
