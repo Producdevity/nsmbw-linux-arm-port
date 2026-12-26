@@ -1,11 +1,8 @@
-// New Super Mario Bros. Wii (USA). Its functions are found in the executable and its modules; there
-// is no symbol list.
 #include "gcrt/frontend.hpp"
 
 #include <cstdlib>
 
 int main(int argc, char** argv) {
-    // The Wii Remote is held sideways.
     setenv("GCRT_REMOTE", "sideways", 0);
     gcrt::GameInfo game{"New Super Mario Bros. Wii", 456, {}};
     // Levels tick at 60 Hz but draw at about 30 on handhelds; a steady 30 is smoother than an
