@@ -60,8 +60,8 @@ cmake --build build --target nsmbw
 Release builds also pass `-DGC_PROFILE_USE=<file>.profdata`, a profile from an
 instrumented build (`-DGC_PROFILE_GENERATE=ON`, see
 [gekko-recomp's README](https://github.com/Producdevity/gekko-recomp#profile-guided-optimization))
-that played six levels from different worlds. It saves 2-9% of CPU time per
-frame on an H700.
+that played World 1-1. An earlier profile from six levels saved 2-9% of CPU
+time per frame on an H700.
 
 ## Package
 
