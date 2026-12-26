@@ -23,10 +23,8 @@ of full speed, and their busiest seconds drop to 92-98%. On an RK3326 (R36S),
 All levels with a hint movie, the world maps, the menus, saving and the credits
 have been run. The multiplayer modes have not been tested.
 
-The first launch takes about 40 seconds on an H700: 7 seconds to translate the
-game's code, the rest to prepare its shaders. Before the title screen the first
-launch pauses a few more times, for up to 3 seconds each, to translate the
-game's modules.
+The first launch takes about 50 seconds on an H700: 10 to 12 seconds to
+translate the game's code, the rest to prepare its shaders.
 
 ## Layout
 

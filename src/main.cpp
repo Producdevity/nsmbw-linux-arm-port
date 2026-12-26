@@ -15,5 +15,11 @@ int main(int argc, char** argv) {
     // Where EGG's frame loop sleeps for the retrace (after bl 0x801b5c90 at 0x802bb6a0), so a late
     // frame costs its overrun, not a whole field.
     game.retrace_wait = 0x802bb6a4;
+    game.modules = {
+        {"/rels/d_profileNP.rel.LZ", 0x80768500, 0x8076d4a0},
+        {"/rels/d_basesNP.rel.LZ", 0x8076d6c0, 0x80990840},
+        {"/rels/d_enemiesNP.rel.LZ", 0x809a2ce0, 0x80b11460},
+        {"/rels/d_en_bossNP.rel.LZ", 0x80b1c960, 0x80b89ae0},
+    };
     return gcrt::run_frontend(game, argc, argv);
 }

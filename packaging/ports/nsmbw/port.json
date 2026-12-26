@@ -13,7 +13,7 @@
     ],
     "desc": "A native port of New Super Mario Bros. Wii: the game's code is translated from your own disc on the device and runs on gekko-recomp and Starlet.",
     "desc_md": null,
-    "inst": "Copy your own disc image of New Super Mario Bros. Wii (USA, SMNE01) as .rvz or .wia to the nsmbw/gamefiles folder, next to the New Super Mario Bros Wii launcher in your ports folder. The first launch translates the game's code and prepares its shaders, which takes about 40 seconds on an H700.",
+    "inst": "Copy your own disc image of New Super Mario Bros. Wii (USA, SMNE01) as .rvz or .wia to the nsmbw/gamefiles folder, next to the New Super Mario Bros Wii launcher in your ports folder. The first launch translates the game's code and prepares its shaders, which takes about 50 seconds on an H700.",
     "inst_md": null,
     "genres": [
       "platformer"

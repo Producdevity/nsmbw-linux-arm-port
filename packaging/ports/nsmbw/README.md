@@ -16,8 +16,7 @@ The port needs OpenGL ES 3.1 and glibc 2.27 or newer.
    RVZ with Dolphin.
 2. Copy it into `nsmbw/gamefiles`.
 3. Launch New Super Mario Bros. Wii. The first launch translates the game's code, keeps the result in
-   `nsmbw/cache` and prepares the shaders, which takes about 40 seconds on an H700. Before the title
-   screen the first launch pauses a few more times, for up to 3 seconds each.
+   `nsmbw/cache` and prepares the shaders, which takes about 50 seconds on an H700.
 
 ## Saves
 
