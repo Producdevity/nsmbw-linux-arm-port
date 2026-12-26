@@ -43,6 +43,11 @@ if [ "$CFW_NAME" = AmberELEC ] && grep ',GO-Super Gamepad,' <<< "$sdl_controller
   [ -n "$pm_pad" ] && sdl_controllerconfig="$sdl_controllerconfig"$'\n'"$pm_pad"
 fi
 
+# KNULLI's PipeWire runs in 10.7 ms steps: requests up to 33 ms apart emptied SDL's two 16 ms buffers.
+if [ "$CFW_NAME" = knulli ]; then
+  export PIPEWIRE_ALSA='{ alsa.buffer-bytes = 6144 alsa.period-bytes = 2048 }'
+fi
+
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 $ESUDO chmod +x "$GAMEDIR/nsmbw.${DEVICE_ARCH}"
 mkdir -p saves cache
