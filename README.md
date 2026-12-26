@@ -33,6 +33,8 @@ translate the game's code, the rest to prepare its shaders.
   the [settings menu and performance overlay](https://github.com/Producdevity/sbc-port-overlay)
   inside it. `-DGC_RECOMP_DIR=/path` builds against another checkout.
 - `packaging/ports/nsmbw`: the PortMaster launcher and package files.
+  `nsmbw/layout.list` tells the device which functions to
+  [place together](https://github.com/Producdevity/gekko-recomp#placing-a-games-hot-code-together).
 - `tools/package-portmaster.sh`: builds the PortMaster zip.
 
 ## Build
