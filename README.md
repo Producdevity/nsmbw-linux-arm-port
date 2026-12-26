@@ -17,8 +17,8 @@ This is an unofficial fan project, not affiliated with Nintendo.
 
 The game runs at full speed on an H700 handheld (Mali-G31) and draws 30 frames
 per second. The slowest levels measured (1-4, 2-4, 4-1 and 8-7) average 98-99%
-of full speed, and their busiest seconds drop to 92-98%. On an RK3326 (R36S),
-2-4 and 5-4 ran at a little over half speed with an earlier version.
+of full speed, and their slowest five seconds drop to 89-96%. On an RK3326
+(R36S), 2-4 averages about 82% of full speed and 5-4 about 88%.
 
 All levels with a hint movie, the world maps, the menus, saving and the credits
 have been run. The multiplayer modes have not been tested.
