@@ -24,9 +24,9 @@ All levels with a hint movie, the world maps, the menus, saving and the credits
 have been run. The multiplayer modes have not been tested.
 
 The first launch takes about 40 seconds on an H700: 7 seconds to translate the
-game's code, the rest to prepare its shaders. The world map and the levels are
-separate modules. The first time one loads, the game pauses for up to 3 seconds
-to translate it.
+game's code, the rest to prepare its shaders. Before the title screen the first
+launch pauses a few more times, for up to 3 seconds each, to translate the
+game's modules.
 
 ## Layout
 
