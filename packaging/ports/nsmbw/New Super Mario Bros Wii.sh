@@ -52,6 +52,7 @@ export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 $ESUDO chmod +x "$GAMEDIR/nsmbw.${DEVICE_ARCH}"
 mkdir -p saves cache
 
+export HOTKEY="${HOTKEY:-back}"
 $GPTOKEYB "nsmbw.${DEVICE_ARCH}" &
 pm_platform_helper "$GAMEDIR/nsmbw.${DEVICE_ARCH}"
 ./nsmbw.${DEVICE_ARCH} "$disc" saves cache
