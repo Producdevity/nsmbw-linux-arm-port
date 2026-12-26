@@ -47,6 +47,10 @@ fi
 if [ "$CFW_NAME" = knulli ]; then
   export PIPEWIRE_ALSA='{ alsa.buffer-bytes = 6144 alsa.period-bytes = 2048 }'
 fi
+# muOS keeps up with 8 ms sound steps; its default of 16 ms delays the sound more.
+if [ "$CFW_NAME" = muOS ]; then
+  export PIPEWIRE_ALSA='{ alsa.buffer-bytes = 2048 alsa.period-bytes = 1024 }'
+fi
 
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 $ESUDO chmod +x "$GAMEDIR/nsmbw.${DEVICE_ARCH}"
