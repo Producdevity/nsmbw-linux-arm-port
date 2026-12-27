@@ -1,8 +1,7 @@
 ## Notes
 
-The game's code is translated by [gekko-recomp](https://github.com/Producdevity/gekko-recomp)
-(GPL-3.0). [Starlet](https://github.com/Producdevity/starlet) (GPL-3.0) draws the game and stands in
-for the console's services, and RVZ images are read with zstd (BSD).
+Built with [gekko-recomp](https://github.com/Producdevity/gekko-recomp) (GPL-3.0),
+[Starlet](https://github.com/Producdevity/starlet) (GPL-3.0) and zstd (BSD).
 
 This is an unofficial fan project, not affiliated with Nintendo. `nsmbw/log.txt` has the log of the
 last run; include it when you report a problem.
@@ -15,8 +14,8 @@ The port needs OpenGL ES 3.1 and glibc 2.27 or newer.
    An RVZ has to use Dolphin's default compression (Zstandard) or none. Convert ISO and WBFS images to
    RVZ with Dolphin.
 2. Copy it into `nsmbw/gamefiles`.
-3. Launch New Super Mario Bros. Wii. The first launch translates the game's code, keeps the result in
-   `nsmbw/cache` and prepares the shaders, which takes about 50 seconds on an H700.
+3. Launch New Super Mario Bros. Wii. The first launch translates the game's code and prepares
+   the shaders. It takes about 50 seconds on an H700.
 
 ## Saves
 
@@ -24,8 +23,8 @@ Saves are in `nsmbw/saves`, in the layout of the console's internal memory.
 
 ## Controls
 
-The handheld stands in for a Wii Remote held sideways. Buttons are named by position, because handhelds
-print different labels on them.
+The controls match a Wii Remote held sideways. Buttons are listed by position because labels differ
+between handhelds.
 
 | Button | Wii Remote (sideways) |
 |--|--|
