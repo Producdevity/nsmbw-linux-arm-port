@@ -6,7 +6,7 @@ Built with [gekko-recomp](https://github.com/Producdevity/gekko-recomp) (GPL-3.0
 This is an unofficial fan project, not affiliated with Nintendo. `nsmbw/log.txt` has the log of the
 last run; include it when you report a problem.
 
-The port needs OpenGL ES 3.1 and glibc 2.27 or newer.
+The port needs OpenGL ES 3.1 and glibc 2.27 or newer. Multiplayer isn't supported: only one controller is connected.
 
 ## Installation
 

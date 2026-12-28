@@ -26,7 +26,7 @@ The port draws 30 frames per second; the original draws 60. Game speed is the sa
 
 - Tested: all levels that have a hint movie, the world maps, the menus, saving
   and the credits.
-- Not tested: the multiplayer modes.
+- Not supported: multiplayer. The port connects only one controller.
 - The first launch takes about 50 seconds on an H700.
 
 ## Layout
