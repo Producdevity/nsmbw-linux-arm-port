@@ -15,7 +15,10 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 build=$(cd "$1" && pwd)
 mkdir -p "$2"
 out=$(cd "$2" && pwd)
-[ -f "$build/nsmbw" ] || { echo "missing $build/nsmbw; build the nsmbw target" >&2; exit 1; }
+[ -f "$build/nsmbw" ] || {
+    echo "missing $build/nsmbw; build the nsmbw target" >&2
+    exit 1
+}
 strip=$(sed -n 's/^CMAKE_STRIP:FILEPATH=//p' "$build/CMakeCache.txt")
 recomp=$(sed -n 's/^GC_RECOMP_DIR:PATH=//p' "$build/CMakeCache.txt")
 starlet=$(sed -n 's/^GC_STARLET_DIR:PATH=//p' "$build/CMakeCache.txt")
@@ -34,7 +37,7 @@ cp "$recomp/third_party/sbc-port-overlay/LICENSE" "$port/nsmbw/licenses/LICENSE.
 cp "$recomp/third_party/sbc-port-overlay/vendor/spleen/LICENSE" "$port/nsmbw/licenses/LICENSE.spleen.txt"
 [ -z "${PROGRAM_LIST:-}" ] || cp "$PROGRAM_LIST" "$port/nsmbw/programs.list"
 echo "Place your disc image (.rvz or .wia) in this folder." > "$port/nsmbw/gamefiles/README.txt"
-echo "nsmbw $(git -C "$root" describe --tags --always --dirty=+ 2>/dev/null || echo unknown), gc-recomp ${GC_RECOMP_VERSION:-$(git -C "$recomp" rev-parse --short HEAD)$(git -C "$recomp" diff --quiet HEAD || echo +)}" > "$port/nsmbw/VERSION"
+echo "nsmbw $(git -C "$root" describe --tags --always --dirty=+ 2> /dev/null || echo unknown), gc-recomp ${GC_RECOMP_VERSION:-$(git -C "$recomp" rev-parse --short HEAD)$(git -C "$recomp" diff --quiet HEAD || echo +)}" > "$port/nsmbw/VERSION"
 
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
