@@ -22,11 +22,13 @@ The port draws 30 frames per second; the original draws 60. Game speed is the sa
 | Device | Speed |
 |--|--|
 | H700 (RG35XX H, RG35XX SP, RG40XX H) | Full speed in most levels. 1-4, 2-4, 4-1 and 8-7 average 98-99%, with drops to 89-96%. |
+| RK3568 (RG DS, ROCKNIX) | World 1-1 runs at full speed; no other level was measured. |
 | RK3326 (R36S) | 2-4 averages about 82% of full speed, 5-4 about 88%. |
 
 - Tested: all levels that have a hint movie, the world maps, the menus, saving
   and the credits.
 - Not supported: multiplayer. The port connects only one controller.
+- The game rumbles if the firmware offers the handheld's motor to games.
 - The first launch takes about 50 seconds on an H700.
 
 ## Layout

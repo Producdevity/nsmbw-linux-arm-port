@@ -38,6 +38,8 @@ between handhelds.
 | Menu (Guide) | Settings menu and performance overlay |
 | Start + Select | Quit |
 
+The game rumbles if the firmware offers the handheld's motor to games.
+
 ## Compile
 
 Source and build instructions:
